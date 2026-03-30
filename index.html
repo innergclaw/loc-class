@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loc Class — JGREENE WITH THE TWIST</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#0a0a0a;--dark:#111;--gold:#d4af37;--gold-light:#f0d060;--white:#fff;--gray:#888;--gray-dark:#333}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);line-height:1.6;overflow-x:hidden}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,175,55,0.1)}
+nav .logo{font-size:20px;font-weight:800;color:var(--gold);letter-spacing:2px}
+nav .tagline{font-size:12px;color:var(--gray);letter-spacing:3px;text-transform:uppercase}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(212,175,55,0.08) 0%,transparent 60%)}
+.hero-content{max-width:800px;position:relative;z-index:1}
+.hero-badge{display:inline-block;padding:8px 20px;border:1px solid var(--gold);border-radius:30px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,8vw,72px);font-weight:700;line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{font-size:18px;color:var(--gray);max-width:500px;margin:0 auto 40px}
+.hero-cta{display:inline-block;padding:16px 40px;background:var(--gold);color:var(--black);font-weight:700;font-size:16px;text-decoration:none;border-radius:8px;transition:all 0.3s;letter-spacing:1px}
+.hero-cta:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,175,55,0.3)}
+
+/* Instructor */
+.instructor{padding:80px 20px;text-align:center;background:var(--dark)}
+.instructor-content{max-width:600px;margin:0 auto}
+.instructor-content h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:8px}
+.instructor-content h2 span{color:var(--gold)}
+.instructor-content .subtitle{color:var(--gray);font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-bottom:40px}
+.instructor-photo{width:200px;height:200px;border-radius:50%;border:3px solid var(--gold);margin:0 auto 24px;object-fit:cover;background:var(--gray-dark);display:flex;align-items:center;justify-content:center;font-size:48px}
+.instructor-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:rgba(255,255,255,0.8);line-height:1.8}
+
+/* What You'll Learn */
+.curriculum{padding:100px 20px}
+.curriculum-inner{max-width:900px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:12px}
+.section-header h2 span{color:var(--gold)}
+.section-header p{color:var(--gray);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.curriculum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.curriculum-item{background:var(--dark);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:32px;transition:all 0.3s}
+.curriculum-item:hover{border-color:rgba(212,175,55,0.3);transform:translateY(-4px)}
+.curriculum-item .icon{font-size:32px;margin-bottom:16px}
+.curriculum-item h3{font-size:18px;font-weight:600;margin-bottom:8px;color:var(--gold)}
+.curriculum-item p{font-size:14px;color:var(--gray);line-height:1.7}
+
+/* Details */
+.details{padding:100px 20px;background:var(--dark)}
+.details-inner{max-width:700px;margin:0 auto;text-align:center}
+.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:48px}
+.detail-item{padding:24px;border:1px solid rgba(255,255,255,0.05);border-radius:12px}
+.detail-item .label{font-size:12px;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.detail-item .value{font-size:24px;font-weight:700;color:var(--gold)}
+
+/* Pricing */
+.pricing{padding:100px 20px;text-align:center}
+.pricing-card{max-width:500px;margin:0 auto;background:var(--dark);border:2px solid var(--gold);border-radius:16px;padding:48px 40px;position:relative;overflow:hidden}
+.pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.pricing-card .badge{display:inline-block;padding:6px 16px;background:var(--gold);color:var(--black);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:20px;margin-bottom:24px}
+.pricing-card h3{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+.pricing-card .price{font-size:56px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.pricing-card .price-note{font-size:14px;color:var(--gray);margin-bottom:32px}
+.pricing-card .features{text-align:left;margin-bottom:32px}
+.pricing-card .features li{list-style:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:14px;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:10px}
+.pricing-card .features li span{color:var(--gold);font-size:16px}
+.pricing-card .cta{display:block;width:100%;padding:16px;background:var(--gold);color:var(--black);font-weight:700;font-size:16px;text-decoration:none;border-radius:8px;text-align:center;transition:all 0.3s;letter-spacing:1px}
+.pricing-card .cta:hover{background:var(--gold-light);box-shadow:0 8px 30px rgba(212,175,55,0.3)}
+.pricing-card .deposit-note{font-size:12px;color:var(--gray);margin-top:16px}
+
+/* Form */
+.form-section{padding:100px 20px;background:var(--dark)}
+.form-inner{max-width:600px;margin:0 auto}
+.form-inner h2{font-family:'Playfair Display',serif;font-size:36px;text-align:center;margin-bottom:8px}
+.form-inner h2 span{color:var(--gold)}
+.form-inner .subtitle{text-align:center;color:var(--gray);margin-bottom:40px;font-size:14px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gray);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--white);font-size:15px;font-family:'Inter',sans-serif;transition:border 0.3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--gold)}
+.form-group textarea{min-height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.submit-btn{width:100%;padding:16px;background:var(--gold);color:var(--black);font-weight:700;font-size:16px;border:none;border-radius:8px;cursor:pointer;letter-spacing:1px;transition:all 0.3s;margin-top:8px}
+.submit-btn:hover{background:var(--gold-light);box-shadow:0 8px 30px rgba(212,175,55,0.3)}
+.form-footer{text-align:center;margin-top:16px;font-size:12px;color:var(--gray)}
+
+/* Footer */
+footer{padding:40px 20px;text-align:center;border-top:1px solid rgba(255,255,255,0.05)}
+footer p{color:var(--gray);font-size:13px}
+footer a{color:var(--gold);text-decoration:none}
+footer .contact{margin-bottom:8px;font-size:15px}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  .hero{padding:100px 20px 60px}
+  .details-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .pricing-card{padding:32px 24px}
+  .curriculum-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">LOC CLASS</div>
+  <div class="tagline">JGREENE WITH THE TWIST</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">April 25th • Limited Seats</div>
+    <h1>Master The<br><span>Art of Locs</span></h1>
+    <p>Hands-on loc class with Master Loctician JGREENE. Learn fundamentals, retwists, starter locs, and more.</p>
+    <a href="#register" class="hero-cta">RESERVE YOUR SEAT →</a>
+  </div>
+</section>
+
+<!-- Instructor -->
+<section class="instructor">
+  <div class="instructor-content">
+    <div class="instructor-photo">✂️</div>
+    <h2>JGREENE <span>WITH THE TWIST</span></h2>
+    <div class="subtitle">Master Loctician</div>
+    <p class="instructor-quote">"Precision, patience, and purpose. Every loc tells a story — I'll teach you how to write it."</p>
+  </div>
+</section>
+
+<!-- Curriculum -->
+<section class="curriculum">
+  <div class="curriculum-inner">
+    <div class="section-header">
+      <h2>What You'll <span>Learn</span></h2>
+      <p>6-hour immersive workshop</p>
+    </div>
+    <div class="curriculum-grid">
+      <div class="curriculum-item">
+        <div class="icon">📐</div>
+        <h3>Fundamentals</h3>
+        <p>Core principles of loc maintenance, hair health, and proper technique from the ground up.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="icon">✂️</div>
+        <h3>Clip Placement</h3>
+        <p>Learn proper clip placement for clean, precise sections every time.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="icon">🔄</div>
+        <h3>Retwist + Basic Style</h3>
+        <p>Master the retwist technique and foundational styling methods.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="icon">👩‍🦱</div>
+        <h3>Live Model & Mannequin</h3>
+        <p>Practice on live models and mannequins for real hands-on experience.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="icon">🌱</div>
+        <h3>Starter Locs</h3>
+        <p>Learn how to start locs from scratch — the right way from day one.</p>
+      </div>
+      <div class="curriculum-item">
+        <div class="icon">🎒</div>
+        <h3>Loc Kit Included</h3>
+        <p>Every student receives a professional loc kit to take home and start working immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Details -->
+<section class="details">
+  <div class="details-inner">
+    <div class="section-header">
+      <h2>Class <span>Details</span></h2>
+    </div>
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="label">Date</div>
+        <div class="value">April 25th</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Time</div>
+        <div class="value">9:00 AM – 3:00 PM</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Duration</div>
+        <div class="value">6 Hours</div>
+      </div>
+      <div class="detail-item">
+        <div class="label">Format</div>
+        <div class="value">Hands-On Workshop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing">
+  <div class="pricing-card">
+    <div class="badge">Limited Seats Available</div>
+    <h3>Full Workshop</h3>
+    <div class="price">$550</div>
+    <div class="price-note">$50 deposit to reserve your seat</div>
+    <ul class="features">
+      <li><span>✓</span> 6-hour hands-on instruction</li>
+      <li><span>✓</span> Live model + mannequin practice</li>
+      <li><span>✓</span> Professional loc kit included</li>
+      <li><span>✓</span> Fundamentals through advanced styling</li>
+      <li><span>✓</span> Certificate of completion</li>
+      <li><span>✓</span> Direct mentorship from JGREENE</li>
+    </ul>
+    <a href="#register" class="cta">RESERVE YOUR SEAT — $50 DEPOSIT →</a>
+    <div class="deposit-note">Non-refundable deposit • Remaining $500 due on class day</div>
+  </div>
+</section>
+
+<!-- Registration Form -->
+<section class="form-section" id="register">
+  <div class="form-inner">
+    <h2>Reserve Your <span>Seat</span></h2>
+    <p class="subtitle">Fill out the form below and submit your $50 deposit to secure your spot.</p>
+    <form action="https://formspree.io/f/mreaqkdr" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="first_name" required placeholder="First name">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="last_name" required placeholder="Last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required placeholder="(xxx) xxx-xxxx">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Experience Level</label>
+        <select name="experience" required>
+          <option value="">Select your experience level</option>
+          <option value="beginner">Beginner — No experience</option>
+          <option value="some">Some — I've done a few locs</option>
+          <option value="experienced">Experienced — Working loctician</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Anything you want to learn specifically?</label>
+        <textarea name="notes" placeholder="Tell us what you're hoping to get from the class..."></textarea>
+      </div>
+      <input type="hidden" name="class" value="Loc Class — April 25th">
+      <input type="hidden" name="deposit" value="$50">
+      <button type="submit" class="submit-btn">SUBMIT & PAY $50 DEPOSIT →</button>
+      <div class="form-footer">Deposit secures your seat • Non-refundable • Remaining $500 due on class day</div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="contact">📞 346-561-3176</div>
+  <p>© 2026 JGREENE WITH THE TWIST • Loc Class Workshop</p>
+</footer>
+
+</body>
+</html>
